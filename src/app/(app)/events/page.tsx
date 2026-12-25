@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/shared/PageHeader";
 import React from "react";
 import Link from "next/link";
 import { getPayload } from "payload";
@@ -45,7 +46,7 @@ export default async function EventsPage() {
       date: "2026-08-15",
       dateDisplay: "August 15, 2026",
       location: "Ahmadu Bello International Conference Centre (ICC), Bauchi State",
-      image: { url: "/assets/launch-thumbnail.png" },
+      image: { url: "/assets/programmes/launch.png" },
       description: `The Sustainable Development Conversations Initiative (SDCI) officially launched its mission to strengthen civic participation, promote evidence-based policymaking, and foster accountable governance through citizen engagement.
 
 The inaugural event featured distinguished keynotes, panel discussions, and the official unveiling of SDCI's core research agendas and policy initiatives.`,
@@ -76,17 +77,7 @@ The inaugural event featured distinguished keynotes, panel discussions, and the 
   return (
     <div className="font-sans text-petrol-950 dark:text-neutral-200 bg-neutral-50/20 dark:bg-petrol-950/20 min-h-screen">
       {/* Header Hero */}
-      <section className="bg-petrol-950 text-white py-16 px-6 border-b border-petrol-900">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-white/20 text-xs font-semibold uppercase tracking-wider text-lime-300 bg-transparent w-fit">
-            Convening Dialogue
-          </span>
-          <h1 className="text-4xl md:text-5xl font-bold font-serif">Events & Forums</h1>
-          <p className="text-petrol-100 text-sm md:text-base max-w-xl leading-relaxed">
-            Convening is half of what we do. Across the year we host the spaces where evidence meets the people who can use it.
-          </p>
-        </div>
-      </section>
+      <PageHeader label="Convening Dialogue" title="Events & Forums" description="Convening is half of what we do. Across the year we host the spaces where evidence meets the people who can use it." />
 
       {/* Featured Event Section */}
       {featuredEvent && (

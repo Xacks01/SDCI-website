@@ -1,3 +1,4 @@
+import { policyBriefCover } from "@/lib/publicationCovers";
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -154,7 +155,7 @@ export default async function PublicationDetailPage({ params }: PublicationDetai
         {/* Publication Cover Image Showcase */}
         <div className="w-full overflow-hidden rounded-none shadow-lg border border-neutral-200 dark:border-petrol-800">
           <img
-            src={(pub.cover && typeof pub.cover === "object" && pub.cover.url) ? getMediaUrl(pub.cover.url) : "/assets/report-cover.png"}
+            src={policyBriefCover(pub.slug) || ((pub.cover && typeof pub.cover === "object" && pub.cover.url) ? getMediaUrl(pub.cover.url) : "/assets/report-cover.png")}
             alt={pub.title}
             className="w-full h-auto object-cover"
           />

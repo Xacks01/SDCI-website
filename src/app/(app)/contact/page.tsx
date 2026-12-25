@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/shared/PageHeader";
 import React from "react";
 import { Tag } from "@/components/ui/Tag";
 import { Card } from "@/components/ui/Card";
@@ -25,17 +26,7 @@ export default function ContactPage() {
   return (
     <div className="font-sans text-petrol-950 dark:text-neutral-200 bg-neutral-50/20 dark:bg-petrol-950/20 min-h-screen">
       {/* Page Header */}
-      <section className="bg-petrol-950 text-white py-16 px-6 border-b border-petrol-900">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-white/20 text-xs font-semibold uppercase tracking-wider text-lime-300 bg-transparent w-fit">
-            Reach Out
-          </span>
-          <h1 className="text-4xl md:text-5xl font-bold font-serif">Contact Us</h1>
-          <p className="text-petrol-100 text-sm md:text-base max-w-xl leading-relaxed">
-            Whether you are a journalist on deadline, a partner with a question, or a citizen with something to say &mdash; reach us here.
-          </p>
-        </div>
-      </section>
+      <PageHeader label="Reach Out" title="Contact Us" description="Whether you are a journalist on deadline, a partner with a question, or a citizen with something to say — reach us here." />
 
       {/* Contact Details and Form */}
       <section className="max-w-7xl mx-auto py-20 px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">

@@ -1,3 +1,6 @@
+import { podcastVideos } from "@/lib/podcastVideos";
+import { galleryVideos } from "@/lib/galleryVideos";
+import { PageHeader } from "@/components/shared/PageHeader";
 import React from "react";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
@@ -76,7 +79,7 @@ export default async function MediaPage({ searchParams }: MediaPageProps) {
       : item.type === "picture" && typeof item.image === "object" && Boolean(item.image?.url)
   );
   const galleryFilters = ["all", ...(
-    galleryItems.some((item: any) => item.type === "video") ? ["videos"] : []
+    (galleryVideos.length > 0 || galleryItems.some((item: any) => item.type === "video")) ? ["videos"] : []
   ), ...(
     galleryItems.some((item: any) => item.type === "picture") ? ["pictures"] : []
   )];
@@ -95,6 +98,8 @@ export default async function MediaPage({ searchParams }: MediaPageProps) {
 
   return (
     <div className="font-sans text-petrol-950 dark:text-neutral-200 bg-white dark:bg-petrol-950/20 min-h-screen">
+      <PageHeader label="Watch, listen & explore" title="Media" />
+
       {/* Tabs Control */}
       <section className="max-w-7xl mx-auto pt-10 px-6 md:px-8 border-b border-neutral-200 dark:border-petrol-800">
         <div className="flex overflow-x-auto gap-2">
@@ -122,6 +127,27 @@ export default async function MediaPage({ searchParams }: MediaPageProps) {
         {/* PODCAST TAB */}
         {activeTab === "podcast" && (
           <div className="space-y-10">
+            <div className="max-w-2xl mx-auto">
+              <img src="/assets/programmes/podcast.png" alt="SDCI podcast" width={1280} height={720} className="block w-full h-auto aspect-video object-contain" />
+            </div>
+            <section aria-labelledby="podcast-video-title" className="space-y-6">
+              <h2 id="podcast-video-title" className="text-2xl font-serif font-bold">Watch the podcast</h2>
+              <div className="grid sm:grid-cols-2 gap-8">
+                {podcastVideos.map((video) => (
+                  <a key={video.id} href={video.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${video.title} on YouTube (opens in a new tab)`} className="group block space-y-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700">
+                    <div className="relative aspect-video overflow-hidden bg-petrol-950">
+                      <img src={video.thumbnail} alt={video.title} width={480} height={360} loading="lazy" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/15 group-hover:bg-black/30 transition-colors">
+                        <span className="w-14 h-10 rounded-lg bg-red-600 text-white flex items-center justify-center shadow-lg"><svg aria-hidden="true" className="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+                      </div>
+                    </div>
+                    <h3 className="text-lg font-serif font-bold text-petrol-950 dark:text-white group-hover:underline">{video.title}</h3>
+                    <p className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">Watch on YouTube ↗</p>
+                  </a>
+                ))}
+              </div>
+            </section>
+
             {episodes.length > 0 ? (
               <div className="divide-y divide-neutral-200 dark:divide-petrol-800/60">
                 {episodes.map((ep: any) => {
@@ -268,6 +294,47 @@ export default async function MediaPage({ searchParams }: MediaPageProps) {
               })}
             </div>
 
+            {activeFilter !== "pictures" && galleryVideos.length > 0 && (
+              <section aria-labelledby="gallery-videos-title" className="space-y-6">
+                <h2 id="gallery-videos-title" className="text-2xl font-serif font-bold">Videos</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                  {galleryVideos.map((video) => (
+                    <a key={video.id} href={video.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${video.title} on YouTube (opens in a new tab)`} className="group block space-y-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700">
+                      <div className="relative aspect-video overflow-hidden bg-petrol-950">
+                        <img src={video.thumbnail} alt={video.title} width={480} height={360} loading="lazy" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/15 group-hover:bg-black/30 transition-colors">
+                          <span className="w-14 h-10 rounded-lg bg-red-600 text-white flex items-center justify-center shadow-lg"><svg aria-hidden="true" className="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+                        </div>
+                      </div>
+                      <h3 className="text-base font-serif font-bold text-petrol-950 dark:text-white group-hover:underline">{video.title}</h3>
+                      <p className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">Watch on YouTube ↗</p>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {activeFilter !== "videos" && (
+              <section aria-labelledby="activity-highlights-title" className="space-y-6">
+                <h2 id="activity-highlights-title" className="text-2xl font-serif font-bold">Outreach & activities</h2>
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <figure className="space-y-3">
+                    <a href="/assets/programmes/sickle-cell-walk.png" target="_blank" rel="noreferrer" aria-label="View Sickle Cell Awareness and Advocacy Walk image">
+                      <img src="/assets/programmes/sickle-cell-walk.png" alt="Sickle Cell Awareness & Advocacy Walk" width={1280} height={720} loading="lazy" className="block w-full h-auto aspect-video object-contain" />
+                    </a>
+                    <figcaption className="font-serif font-bold">Sickle Cell Awareness & Advocacy Walk</figcaption>
+                  </figure>
+                  <figure className="space-y-3">
+                    <a href="/assets/programmes/girl-child-outreach.png" target="_blank" rel="noreferrer" aria-label="View International Girl Child Day Outreach and Coaching image">
+                      <img src="/assets/programmes/girl-child-outreach.png" alt="International Girl Child Day Outreach & Coaching" width={1280} height={720} loading="lazy" className="block w-full h-auto aspect-video object-contain" />
+                    </a>
+                    <figcaption className="font-serif font-bold">International Girl Child Day Outreach & Coaching</figcaption>
+                  </figure>
+                </div>
+                <h2 className="text-2xl font-serif font-bold pt-6 border-t border-neutral-200 dark:border-petrol-800">More photos & coverage</h2>
+              </section>
+            )}
+
             {filteredGalleryItems.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                 {filteredGalleryItems.map((item: any) => {
@@ -314,7 +381,7 @@ export default async function MediaPage({ searchParams }: MediaPageProps) {
                   );
                 })}
               </div>
-            ) : (
+            ) : activeFilter === "videos" && galleryVideos.length > 0 ? null : (
               <div className="py-12 border border-neutral-200 dark:border-petrol-800 rounded-none text-center bg-white dark:bg-petrol-900/40 text-neutral-500 dark:text-neutral-400">
                 No items found for category "{activeFilter}". Check back soon!
               </div>

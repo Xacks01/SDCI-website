@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/shared/PageHeader";
 import React from "react";
 import { getPayload } from "payload";
 import config from "@/payload.config";
@@ -351,19 +352,7 @@ export default async function AboutPage({ searchParams }: AboutPageProps) {
   return (
     <div className="font-sans text-petrol-950 dark:text-neutral-200 bg-white dark:bg-transparent relative min-h-screen transition-colors duration-300">
       {/* 1. Hero Banner */}
-      <section className="relative bg-petrol-50 dark:bg-petrol-950/20 text-petrol-950 dark:text-white py-24 px-6 text-center overflow-hidden border-b border-neutral-200 dark:border-petrol-900 transition-colors duration-300">
-        <div className="relative max-w-4xl mx-auto space-y-4 z-10">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-neutral-300 dark:border-petrol-850 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 bg-transparent w-fit mx-auto font-sans">
-            ABOUT SDCI
-          </span>
-          <h1 className="text-4xl md:text-6xl font-bold font-serif tracking-tight text-petrol-950 dark:text-white">About Us</h1>
-          <div className="flex items-center justify-center space-x-2 text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-            <Link href="/" className="hover:text-petrol-950 dark:hover:text-white transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-petrol-950 dark:text-white font-bold">About Us</span>
-          </div>
-        </div>
-      </section>
+      <PageHeader label="ABOUT SDCI" title="About Us" />
 
       {/* 2. Identity Section (Side-by-Side) */}
       <section className="bg-white dark:bg-transparent py-24 px-6 border-b border-neutral-200 dark:border-petrol-900/60 transition-colors duration-300">

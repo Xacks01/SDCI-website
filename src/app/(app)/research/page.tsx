@@ -1,3 +1,5 @@
+import { policyBriefCover } from "@/lib/publicationCovers";
+import { PageHeader } from "@/components/shared/PageHeader";
 import React from "react";
 import Link from "next/link";
 import { getPayload } from "payload";
@@ -194,6 +196,8 @@ export default async function ResearchPage({ searchParams }: ResearchPageProps) 
       imageUrl = getMediaUrl(pub.cover.sizes?.card?.url || pub.cover.sizes?.thumbnail?.url || pub.cover.url || "");
     }
 
+    imageUrl = policyBriefCover(pub.slug) || imageUrl;
+
     return {
       id: pub.id,
       type: "publication",
@@ -293,24 +297,7 @@ export default async function ResearchPage({ searchParams }: ResearchPageProps) 
   return (
     <div className="font-sans text-petrol-950 dark:text-neutral-200 bg-white dark:bg-petrol-950/20 min-h-screen">
       {/* 1. Page Header */}
-      <section className="bg-white dark:bg-petrol-950/40 pt-12 pb-8 px-6">
-        <div className="max-w-7xl mx-auto space-y-6">
-          {/* Breadcrumb */}
-          <Link href="/" className="inline-flex items-center text-xs font-semibold text-neutral-500 dark:text-neutral-400 hover:text-petrol-950 dark:hover:text-white transition-colors gap-1">
-            &larr; Back to home
-          </Link>
-          
-          <div className="space-y-4">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-neutral-300 dark:border-petrol-800 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 bg-transparent w-fit">
-              RESEARCH & INSIGHTS
-            </span>
-            <h1 className="text-4xl md:text-5xl font-bold font-serif text-petrol-950 dark:text-white">Publications</h1>
-            <p className="text-neutral-600 dark:text-neutral-400 text-sm md:text-base max-w-2xl leading-relaxed">
-              Evidence-based research, analysis, and commentary on Nigeria&apos;s most pressing policy challenges.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader label="RESEARCH & INSIGHTS" title="Publications" description="Evidence-based research, analysis, and commentary on Nigeria’s most pressing policy challenges." />
 
       {/* 2. Format Tabs */}
       <section className="bg-white dark:bg-petrol-950/40 border-b border-neutral-200 dark:border-petrol-800">
@@ -386,12 +373,12 @@ export default async function ResearchPage({ searchParams }: ResearchPageProps) 
                   className="flex flex-col justify-between h-full bg-white dark:bg-petrol-900/40 border border-neutral-200/80 dark:border-petrol-800 shadow-sm hover:shadow-md transition-shadow duration-200 rounded-none overflow-hidden group"
                 >
                   {/* Thumbnail / Cover */}
-                  <div className="relative w-full aspect-[4/3] overflow-hidden border-b border-neutral-100 dark:border-petrol-800">
+                  <div className={`relative w-full ${item.format === "brief" ? "aspect-video" : "aspect-[4/3]"} overflow-hidden border-b border-neutral-100 dark:border-petrol-800`}>
                     {item.imageUrl ? (
                       <img
                         src={item.imageUrl}
                         alt={item.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className={`w-full h-full ${item.format === "brief" ? "object-contain" : "object-cover transition-transform duration-500 group-hover:scale-105"}`}
                       />
                     ) : (
                       /* Fallback premium stylized cover */

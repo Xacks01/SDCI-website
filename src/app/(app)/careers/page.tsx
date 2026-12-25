@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/shared/PageHeader";
 import React from "react";
 import { getPayload } from "payload";
 import config from "@/payload.config";
@@ -30,19 +31,7 @@ export default async function CareersPage() {
   return (
     <div className="font-sans text-petrol-950 dark:text-neutral-200 bg-white dark:bg-transparent min-h-screen transition-colors duration-300">
       {/* 1. Page Header */}
-      <section className="relative bg-petrol-50 dark:bg-petrol-950/20 text-petrol-950 dark:text-white py-20 px-6 text-center overflow-hidden border-b border-neutral-200 dark:border-petrol-900 transition-colors duration-300">
-        <div className="relative max-w-4xl mx-auto space-y-4 z-10">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-neutral-300 dark:border-petrol-850 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 bg-transparent w-fit mx-auto font-sans">
-            JOIN OUR TEAM
-          </span>
-          <h1 className="text-4xl md:text-5xl font-bold font-serif tracking-tight text-petrol-950 dark:text-white">
-            Careers at SDCI
-          </h1>
-          <p className="text-neutral-600 dark:text-neutral-300 text-sm md:text-base max-w-xl mx-auto leading-relaxed font-sans">
-            We are built by people who believe better decisions come from better evidence. If that is you &mdash; researcher, writer, designer, analyst, content maker, or convener &mdash; join us.
-          </p>
-        </div>
-      </section>
+      <PageHeader label="JOIN OUR TEAM" title="Careers at SDCI" description="We are built by people who believe better decisions come from better evidence. If that is you — researcher, writer, designer, analyst, content maker, or convener — join us." />
 
       {/* 2. Culture & Values (Lean & Clean) */}
       <section className="max-w-7xl mx-auto py-20 px-6 border-b border-neutral-200 dark:border-petrol-900/60 transition-colors duration-300">

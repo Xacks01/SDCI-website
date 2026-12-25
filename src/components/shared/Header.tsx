@@ -18,8 +18,7 @@ export const Header: React.FC = () => {
     { label: "About Us", url: "/about" },
     { label: "Research & Insights", url: "/research" },
     { label: "Media", url: "/media" },
-    { label: "Events", url: "/events" },
-    // { label: "Programmes", url: "/programmes" },
+    { label: "Programmes & Events", url: "/programmes" },
     { label: "Careers", url: "/careers" },
   ];
 
@@ -37,7 +36,7 @@ export const Header: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-6 h-full">
+          <nav className="hidden xl:flex items-center space-x-6 h-full">
             {navLinks.map((link) => {
               const isActive = pathname === link.url;
               return (
@@ -59,7 +58,7 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* Right Actions */}
-          <div className="hidden lg:flex items-center space-x-4">
+          <div className="hidden xl:flex items-center space-x-4">
             {/* Search Trigger */}
             <button
               onClick={() => setIsSearchOpen(true)}
@@ -114,7 +113,7 @@ export const Header: React.FC = () => {
           </div>
 
           {/* Mobile Menu Buttons */}
-          <div className="flex items-center space-x-3 lg:hidden">
+          <div className="flex items-center space-x-3 xl:hidden">
             <button
               onClick={() => setIsSearchOpen(true)}
               className="text-neutral-500 hover:text-petrol-950 dark:text-neutral-400 dark:hover:text-white p-1"
@@ -196,7 +195,7 @@ export const Header: React.FC = () => {
 
         {/* Mobile Dropdown Drawer */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden border-t border-neutral-100 dark:border-petrol-900 bg-white dark:bg-black px-6 py-6 space-y-6 transition-colors duration-300">
+          <div className="xl:hidden border-t border-neutral-100 dark:border-petrol-900 bg-white dark:bg-black px-6 py-6 space-y-6 transition-colors duration-300">
             <nav className="flex flex-col space-y-4">
               {navLinks.map((link) => {
                 const isActive = pathname === link.url;

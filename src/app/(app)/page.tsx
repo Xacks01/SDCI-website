@@ -1,3 +1,4 @@
+import { ProgrammeHighlights } from "@/components/shared/ProgrammeHighlights";
 import React from "react";
 import Link from "next/link";
 import { getPayload } from "payload";
@@ -8,7 +9,6 @@ import { Tag } from "@/components/ui/Tag";
 import { HeroSlider } from "@/components/shared/HeroSlider";
 import { Accordion } from "@/components/ui/Accordion";
 import { getMediaUrl } from "@/lib/utils";
-import { FeaturedPodcastPlayer } from "@/components/shared/FeaturedPodcastPlayer";
 import { Users, Shield, Share2, FileText, Mail, Heart, Info, Scale, Coins, HeartHandshake, GraduationCap, Leaf, Calendar, MapPin, Globe } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -118,7 +118,7 @@ export default async function HomePage() {
       date: "2026-08-15",
       dateDisplay: "",
       location: "Ahmadu Bello International Conference Centre (ICC), Bauchi State",
-      image: { url: "/assets/launch-thumbnail.png" },
+      image: { url: "/assets/programmes/launch.png" },
       description: `Join us as the Sustainable Development Conversations Initiative (SDCI) officially launches its mission to strengthen civic participation, promote evidence-based policymaking, and foster accountable governance through citizen engagement.
 
 The event will feature an inaugural address, a panel discussion with distinguished speakers, and the official ribbon-cutting ceremony, bringing together policymakers, development partners, civil society organizations, academia, the private sector, youth leaders, and engaged citizens.
@@ -219,12 +219,7 @@ We look forward to welcoming you.`,
           .join("; ")
       : "";
 
-  const hasCover =
-    featuredPodcast &&
-    featuredPodcast.cover &&
-    typeof featuredPodcast.cover === "object" &&
-    (featuredPodcast.cover as any).url;
-  const coverUrl = hasCover ? getMediaUrl((featuredPodcast.cover as any).url) : "/assets/hero-bg-sdci-4.jpeg";
+
 
   // Find the primary launch event
   const cmsLaunchEvent = eventsResult.docs.find((doc: any) => 
@@ -235,7 +230,7 @@ We look forward to welcoming you.`,
   const mainEventLumaId = getLumaEventId(mainEventRegistrationURL) || "jevfaqo0";
   const mainEventImageUrl = mainEvent && mainEvent.image && typeof mainEvent.image === "object" && (mainEvent.image as any).url
     ? getMediaUrl((mainEvent.image as any).url)
-    : "/assets/launch-thumbnail.png";
+    : "/assets/programmes/launch.png";
 
   const mainEventDescription = mainEvent 
     ? (typeof mainEvent.description === "string" 
@@ -553,70 +548,6 @@ We look forward to welcoming you.`,
       </div>
     </section>
 
-      {/* 1.5. SDCI Launch Event Hero Section (Full-bleed Zero-padding like Research Hero) */}
-      {mainEvent && (
-        <section className="w-full grid grid-cols-1 lg:grid-cols-2 gap-0 bg-petrol-950 min-h-[500px] lg:h-[550px]">
-          {/* Left half: Text content & CTAs */}
-          <div className="w-full bg-petrol-950 text-white flex justify-end p-8 sm:p-12 md:p-16 lg:p-20 lg:h-full lg:items-center">
-            <div className="w-full max-w-[616px] space-y-6 flex flex-col justify-center">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-lime-400/40 text-xs font-semibold uppercase tracking-wider text-lime-300 bg-lime-400/10 font-sans">
-                  Concluded Launch Event
-                </span>
-                <span className="text-xs text-petrol-200 font-semibold uppercase tracking-wider flex items-center gap-1.5 font-sans">
-                  <Users className="w-3.5 h-3.5 text-lime-300" />
-                  In-Person &middot; Bauchi State
-                </span>
-              </div>
-
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold font-serif tracking-tight leading-[1.15] text-white uppercase">
-                {mainEvent.title}
-              </h2>
-
-              <div className="space-y-2 text-xs md:text-sm text-petrol-200 font-medium font-sans">
-                <p className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-lime-300 shrink-0" />
-                  <span>August 15, 2026 &middot; Concluded Milestone</span>
-                </p>
-                <p className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-lime-300 shrink-0 mt-0.5" />
-                  <span>{mainEvent.location || "Ahmadu Bello International Conference Centre (ICC), Bauchi State"}</span>
-                </p>
-              </div>
-
-              <p className="text-petrol-100 text-sm md:text-base leading-relaxed font-sans line-clamp-3">
-                The Sustainable Development Conversations Initiative (SDCI) officially launched its mission to strengthen civic participation, promote evidence-based policymaking, and foster accountable governance across Nigeria.
-              </p>
-
-              <div className="flex flex-wrap gap-4 pt-2">
-                <Link href="/events">
-                  <Button
-                    variant="secondary"
-                    className="rounded-none font-bold tracking-wider px-8 py-3.5 text-xs uppercase cursor-pointer"
-                  >
-                    Event Concluded &mdash; View Archive
-                  </Button>
-                </Link>
-                <Link href="/events">
-                  <Button variant="outline" className="border-white text-white hover:bg-white hover:text-petrol-950 rounded-none font-bold tracking-wider px-6 py-3.5 text-xs uppercase">
-                    Past Events & Recordings
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Right half: Full Cover Image */}
-          <div className="w-full min-h-[350px] lg:h-full overflow-hidden relative group">
-            <img 
-              src={mainEventImageUrl} 
-              alt={mainEvent.title}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-          </div>
-        </section>
-      )}
-
       {/* 2. Featured Publication Section (Placed right after Event Section, Image on Left) */}
       {featuredPub ? (
         <section className="w-full grid grid-cols-1 lg:grid-cols-2 gap-0 bg-petrol-950 min-h-[480px] lg:min-h-[520px]">
@@ -694,6 +625,38 @@ We look forward to welcoming you.`,
         </div>
       </section>
 
+      {/* 4. Podcast Highlight */}
+      <section id="podcast" aria-labelledby="podcast-title" className="bg-white dark:bg-petrol-950 border-y border-neutral-200 dark:border-petrol-800">
+        <div className="grid lg:grid-cols-2 items-stretch">
+          <Link href="/media?tab=podcast" aria-label="Explore the SDCI podcast" className="flex items-center bg-[#032638] focus-visible:outline-2 focus-visible:outline-green-700 focus-visible:outline-offset-[-4px]">
+            <img src="/assets/programmes/podcast.png" alt="SDCI podcast" width={1280} height={720} className="block w-full h-auto aspect-video object-contain" loading="lazy" />
+          </Link>
+          <div className="min-w-0 px-6 py-12 md:px-8 md:py-14 lg:px-14 xl:pr-[max(3.5rem,calc((100vw-80rem)/2+2rem))] flex flex-col justify-center space-y-6">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-petrol-700 dark:text-green-400">The SDCI podcast</p>
+            <h2 id="podcast-title" className="text-3xl md:text-4xl font-serif font-bold text-petrol-950 dark:text-white">Conversations that bring<br className="hidden sm:block" /> the evidence closer.</h2>
+            {featuredPodcast ? (
+              <div className="border-t border-neutral-200 dark:border-petrol-800 pt-6 space-y-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">Featured episode{featuredPodcast.number ? ` · ${featuredPodcast.number}` : ""}{featuredPodcast.duration ? ` · ${featuredPodcast.duration}` : ""}</p>
+                <h3 className="text-xl md:text-2xl font-serif font-bold text-petrol-950 dark:text-white">{featuredPodcast.title}</h3>
+                {guestsList && <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">With {guestsList}</p>}
+                {featuredPodcast.summary && <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{featuredPodcast.summary}</p>}
+                <div className="flex flex-wrap items-center gap-5 pt-2">
+                  <Link href={`/media/podcast/${featuredPodcast.id}`} className="inline-flex items-center gap-3 bg-petrol-950 text-white dark:bg-white dark:text-petrol-950 px-6 py-3 text-sm font-bold hover:opacity-90">
+                    <svg aria-hidden="true" className="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                    Listen to this episode
+                  </Link>
+                  <Link href="/media?tab=podcast" className="text-sm font-bold underline underline-offset-4 text-petrol-950 dark:text-white">Explore the podcast &rarr;</Link>
+                </div>
+              </div>
+            ) : (
+              <p className="text-sm text-neutral-600 dark:text-neutral-300">New episodes will appear here when available.</p>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <ProgrammeHighlights home />
+
       {/* 2.5. Video Showcase Section */}
       <section className="bg-petrol-50/50 dark:bg-petrol-900/10 border-t border-b border-neutral-200/40 dark:border-petrol-900/60 py-20 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-6 md:px-8 text-center space-y-8">
@@ -719,124 +682,42 @@ We look forward to welcoming you.`,
         </div>
       </section>
 
-      {/* 4. Podcast Highlight */}
-      {featuredPodcast ? (
-        <section 
-          className="relative bg-cover bg-center py-24 px-6 md:px-8"
-          style={{
-            backgroundImage: `url('${coverUrl}')`
-          }}
-        >
-          {/* Dark Overlay for Text Contrast */}
-          <div className="absolute inset-0 bg-black/80 z-0" />
-
-          {/* Centered Content Container */}
-          <div className="max-w-4xl mx-auto text-center space-y-8 relative z-10">
-            <div className="space-y-3">
-              <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-white/20 text-xs font-semibold uppercase tracking-wider text-lime-300 bg-transparent w-fit mx-auto">
-                Audio
-              </span>
-              <h2 className="text-3xl md:text-5xl font-extrabold font-serif text-white tracking-tight">
-                From the podcast
-              </h2>
-            </div>
-
-            {/* Featured Podcast Client Player */}
-            <FeaturedPodcastPlayer
-              featuredPodcast={featuredPodcast}
-              coverUrl={coverUrl}
-              guestsList={guestsList}
-            />
+      {/* Research, Advisory & Commissions */}
+      <section id="research-advisory" aria-labelledby="research-advisory-title" className="bg-[#f3f5ef] dark:bg-[#14221e] border-y border-[#d4dfcd] dark:border-[#34483b]">
+        <div className="max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-24">
+          <div className="flex items-center gap-4 mb-10 md:mb-14">
+            <span aria-hidden="true" className="w-2.5 h-2.5 bg-green-500 rounded-full" />
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-petrol-700 dark:text-green-400">Work with SDCI</p>
+            <span aria-hidden="true" className="flex-1 h-px bg-petrol-950/15 dark:bg-white/15" />
           </div>
-        </section>
-      ) : (
-        <section className="bg-petrol-50/50 dark:bg-petrol-950/20 py-20 text-center">
-          <div className="max-w-4xl mx-auto p-8 border-2 border-dashed border-neutral-200 dark:border-petrol-900 rounded-none text-center text-neutral-500 dark:text-neutral-400 py-16 bg-white dark:bg-petrol-900/40">
-            No podcast episodes uploaded yet. Check back soon!
-          </div>
-        </section>
-      )}
-
-      {/* 7. Advisory & Commission Hero Section */}
-      <section 
-        className="relative overflow-hidden bg-cover bg-center py-28 px-6 transition-colors duration-300 text-white"
-        style={{
-          backgroundImage: `url('/assets/bg-audit.png')`
-        }}
-      >
-        {/* Dark overlay for contrast */}
-        <div className="absolute inset-0 bg-petrol-950/85 z-0" />
-
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left Column: Bold Text Content */}
-            <div className="lg:col-span-7 space-y-8 text-left">
-              <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-green-500/30 text-xs font-semibold uppercase tracking-wider text-green-400 bg-green-950/20 w-fit">
-                Advisory & Commissions
-              </span>
-              <h2 className="text-4xl md:text-6xl font-extrabold font-serif tracking-tight leading-[1.1] text-white">
-                Powering decisions with <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-lime-300">unbiased evidence</span>.
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+            <div className="lg:col-span-6 space-y-7">
+              <h2 id="research-advisory-title" className="text-3xl sm:text-4xl lg:text-[2.75rem] font-serif font-bold leading-[1.15] tracking-tight text-petrol-950 dark:text-white">
+                Research, Advisory<br /><span className="text-[#486553] dark:text-[#a7c2ae]">&amp; Commissions</span>
               </h2>
-              <p className="text-petrol-100 text-base md:text-lg leading-relaxed max-w-2xl">
-                We partner with government agencies, international development institutions, and civil society to deliver bespoke policy briefings, system audits, and capacity-building workshops tailored to the local realities.
-              </p>
-              <div className="pt-4 flex flex-wrap gap-4">
-                <Link href="/programmes#commission">
-                  <Button variant="secondary" className="px-8 h-12 text-sm font-bold rounded-none cursor-pointer border-none shadow-md shadow-green-950/40">
-                    Request a Consultation
-                  </Button>
-                </Link>
-                <Link href="/programmes">
-                  <Button variant="outline" className="border-white text-white hover:bg-white hover:text-petrol-950 px-8 h-12 text-sm font-semibold rounded-none cursor-pointer transition-colors duration-200">
-                    Explore Programmes
-                  </Button>
-                </Link>
+              <p className="text-xl md:text-2xl font-serif leading-snug text-petrol-950 dark:text-white max-w-lg">A clear question.<br />An informed way forward.</p>
+              <p className="text-base leading-relaxed text-neutral-700 dark:text-neutral-300 max-w-lg">Bring us the challenge you’re working through. We help public institutions, development partners and civil society turn evidence into a clearer understanding of local problems—and practical options for what comes next.</p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
+                <a href="mailto:research@sdcinitiative.com" className="inline-flex items-center justify-center bg-petrol-950 dark:bg-white text-white dark:text-petrol-950 px-6 py-3.5 text-sm font-bold no-underline hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700">Enquire</a>
+                <Link href="/research" className="text-sm font-bold text-petrol-950 dark:text-white underline underline-offset-4">Read our research &rarr;</Link>
               </div>
             </div>
-
-            {/* Right Column: High-Impact Visual Pillars */}
-            <div className="lg:col-span-5 grid grid-cols-1 gap-6">
-              <div className="bg-petrol-900/60 backdrop-blur-md border border-petrol-800 p-6 rounded-none hover:border-green-500/30 transition-all duration-300 group">
-                <div className="flex gap-4">
-                  <div className="shrink-0 w-10 h-10 bg-green-950/50 border border-green-500/20 flex items-center justify-center text-green-400 font-serif font-bold text-lg">
-                    01
-                  </div>
-                  <div className="space-y-1">
-                    <h3 className="text-white font-bold font-serif text-base group-hover:text-green-400 transition-colors">Rigorous Local Audits</h3>
-                    <p className="text-petrol-200 text-xs md:text-sm leading-relaxed">
-                      Independent tracking and assessment of public finance, MDA spending guidelines, and service delivery metrics.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-petrol-900/60 backdrop-blur-md border border-petrol-800 p-6 rounded-none hover:border-green-500/30 transition-all duration-300 group">
-                <div className="flex gap-4">
-                  <div className="shrink-0 w-10 h-10 bg-green-950/50 border border-green-500/20 flex items-center justify-center text-green-400 font-serif font-bold text-lg">
-                    02
-                  </div>
-                  <div className="space-y-1">
-                    <h3 className="text-white font-bold font-serif text-base group-hover:text-green-400 transition-colors">Bespoke Policy Briefings</h3>
-                    <p className="text-petrol-200 text-xs md:text-sm leading-relaxed">
-                      Custom analyses of local legislative frameworks, state revenue opportunities, and structural reforms.
-                    </p>
+            <div className="lg:col-span-6 bg-white dark:bg-petrol-950 border border-[#d4dfcd] dark:border-petrol-700">
+              <div className="px-6 md:px-8 py-5 border-b border-neutral-200 dark:border-petrol-800 flex justify-between gap-4 text-[11px] font-bold uppercase tracking-widest text-neutral-500 dark:text-neutral-400"><span>How we can help</span><span>Question &rarr; Evidence &rarr; Action</span></div>
+              {[
+                { number: "01", title: "Research & analysis", description: "Commission focused studies, policy briefs and evidence reviews shaped around the question you need to answer.", note: "Understand the issue" },
+                { number: "02", title: "Policy & technical advisory", description: "Explore policy options, interpret findings and work through their implications for your organisation or community.", note: "Weigh the options" },
+                { number: "03", title: "Learning & capacity building", description: "Build shared understanding through tailored briefings, facilitated discussions and workshops grounded in local realities.", note: "Put evidence to work" },
+              ].map((service) => (
+                <div key={service.number} className="group grid grid-cols-[2rem_1fr] md:grid-cols-[2.5rem_1fr] gap-4 px-6 md:px-8 py-7 border-b last:border-b-0 border-neutral-200 dark:border-petrol-800 hover:bg-[#f5f8f2] dark:hover:bg-petrol-900/40 transition-colors">
+                  <span className="text-sm font-serif text-[#486553] dark:text-[#a7c2ae] pt-1">{service.number}</span>
+                  <div className="space-y-3">
+                    <h3 className="text-xl md:text-2xl font-serif font-bold text-petrol-950 dark:text-white">{service.title}</h3>
+                    <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{service.description}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#486553] dark:text-[#a7c2ae]">{service.note}</p>
                   </div>
                 </div>
-              </div>
-
-              <div className="bg-petrol-900/60 backdrop-blur-md border border-petrol-800 p-6 rounded-none hover:border-green-500/30 transition-all duration-300 group">
-                <div className="flex gap-4">
-                  <div className="shrink-0 w-10 h-10 bg-green-950/50 border border-green-500/20 flex items-center justify-center text-green-400 font-serif font-bold text-lg">
-                    03
-                  </div>
-                  <div className="space-y-1">
-                    <h3 className="text-white font-bold font-serif text-base group-hover:text-green-400 transition-colors">LGA Alignment Workshops</h3>
-                    <p className="text-petrol-200 text-xs md:text-sm leading-relaxed">
-                      Direct training sessions to align local government activities with state priorities and UN Sustainable Development Goals.
-                    </p>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
