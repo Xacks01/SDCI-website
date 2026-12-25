@@ -657,31 +657,6 @@ We look forward to welcoming you.`,
 
       <ProgrammeHighlights home />
 
-      {/* 2.5. Video Showcase Section */}
-      <section className="bg-petrol-50/50 dark:bg-petrol-900/10 border-t border-b border-neutral-200/40 dark:border-petrol-900/60 py-20 transition-colors duration-300">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 text-center space-y-8">
-          <div className="space-y-3">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-neutral-300 dark:border-petrol-800 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 bg-transparent w-fit mx-auto">
-              Featured Video
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold font-serif text-petrol-950 dark:text-white tracking-tight">
-              A Glimpse of SDCI
-            </h2>
-          </div>
-          <div className="max-w-4xl mx-auto">
-            <div className="relative aspect-video w-full bg-neutral-100 dark:bg-petrol-900/20 border border-neutral-200/50 dark:border-petrol-800/60 shadow-lg rounded-none overflow-hidden">
-              <iframe
-                src="https://www.youtube.com/embed/ZJ36zfyhjOI"
-                title="A Glimpse of SDCI"
-                className="absolute inset-0 w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Research, Advisory & Commissions */}
       <section id="research-advisory" aria-labelledby="research-advisory-title" className="bg-[#f3f5ef] dark:bg-[#14221e] border-y border-[#d4dfcd] dark:border-[#34483b]">
         <div className="max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-24">
@@ -718,6 +693,31 @@ We look forward to welcoming you.`,
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2.5. Video Showcase Section */}
+      <section className="bg-petrol-50/50 dark:bg-petrol-900/10 border-t border-b border-neutral-200/40 dark:border-petrol-900/60 py-20 transition-colors duration-300">
+        <div className="max-w-7xl mx-auto px-6 md:px-8 text-center space-y-8">
+          <div className="space-y-3">
+            <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-neutral-300 dark:border-petrol-800 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 bg-transparent w-fit mx-auto">
+              Featured Video
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold font-serif text-petrol-950 dark:text-white tracking-tight">
+              A Glimpse of SDCI
+            </h2>
+          </div>
+          <div className="max-w-4xl mx-auto">
+            <div className="relative aspect-video w-full bg-neutral-100 dark:bg-petrol-900/20 border border-neutral-200/50 dark:border-petrol-800/60 shadow-lg rounded-none overflow-hidden">
+              <iframe
+                src="https://www.youtube.com/embed/ZJ36zfyhjOI"
+                title="A Glimpse of SDCI"
+                className="absolute inset-0 w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
             </div>
           </div>
         </div>
