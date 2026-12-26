@@ -1,5 +1,6 @@
 import { policyBriefCover } from "@/lib/publicationCovers";
-import React from "react";
+import React, { cache } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
@@ -20,8 +21,7 @@ interface PublicationDetailPageProps {
 
 import { getSafePayload } from "@/lib/payload";
 
-export default async function PublicationDetailPage({ params }: PublicationDetailPageProps) {
-  const { slug } = await params;
+const getPublication = cache(async (slug: string) => {
   const payload = await getSafePayload();
 
   // Fetch the publication matching the slug
@@ -76,9 +76,52 @@ export default async function PublicationDetailPage({ params }: PublicationDetai
     }
   }
 
-  if (!pub) {
-    notFound();
-  }
+  return { pub, payload };
+});
+
+function publicationCover(pub: any): string {
+  return policyBriefCover(pub.slug) || ((pub.cover && typeof pub.cover === "object" && pub.cover.url)
+    ? getMediaUrl(pub.cover.url)
+    : "/assets/report-cover.png");
+}
+
+export async function generateMetadata({ params }: PublicationDetailPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const { pub } = await getPublication(slug);
+  if (!pub) notFound();
+
+  const title = `${pub.title} | SDCI`;
+  const description = pub.excerpt || `Read ${pub.title}, a research publication from SDCI.`;
+  const url = `https://www.sdcinitiative.com/research/${encodeURIComponent(slug)}`;
+  const briefCover = policyBriefCover(pub.slug);
+  const imagePath = briefCover ? briefCover.replace(/\.png$/, "-social.jpg") : publicationCover(pub);
+  const image = new URL(imagePath, "https://www.sdcinitiative.com").toString();
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      siteName: "SDCI",
+      title: pub.title,
+      description,
+      url,
+      images: [{ url: image, alt: pub.title, ...(briefCover ? { width: 1200, height: 675 } : {}) }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: pub.title,
+      description,
+      images: [{ url: image, alt: pub.title }],
+    },
+  };
+}
+
+export default async function PublicationDetailPage({ params }: PublicationDetailPageProps) {
+  const { slug } = await params;
+  const { pub, payload } = await getPublication(slug);
+  if (!pub) notFound();
 
   // Check Gating / Membership status
   let isUnlocked = !pub.gated;
@@ -155,7 +198,7 @@ export default async function PublicationDetailPage({ params }: PublicationDetai
         {/* Publication Cover Image Showcase */}
         <div className="w-full overflow-hidden rounded-none shadow-lg border border-neutral-200 dark:border-petrol-800">
           <img
-            src={policyBriefCover(pub.slug) || ((pub.cover && typeof pub.cover === "object" && pub.cover.url) ? getMediaUrl(pub.cover.url) : "/assets/report-cover.png")}
+            src={publicationCover(pub)}
             alt={pub.title}
             className="w-full h-auto object-cover"
           />

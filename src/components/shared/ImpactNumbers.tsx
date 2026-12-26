@@ -57,14 +57,24 @@ export function ImpactNumbers() {
   useEffect(() => {
     const section = sectionRef.current;
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!section || motionPreference.matches || !("IntersectionObserver" in window)) return;
+    if (!section || !("IntersectionObserver" in window)) return;
 
     let frame = 0;
     let started = false;
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || started) return;
+      if (motionPreference.matches) {
+        cancelAnimationFrame(frame);
+        setProgress(1);
+        return;
+      }
+      if (!entry.isIntersecting) {
+        cancelAnimationFrame(frame);
+        started = false;
+        setProgress(0);
+        return;
+      }
+      if (entry.intersectionRatio < 0.2 || started) return;
       started = true;
-      observer.disconnect();
       setProgress(0);
       const start = performance.now();
       const animate = (now: number) => {
@@ -73,11 +83,10 @@ export function ImpactNumbers() {
         if (elapsed < 1) frame = requestAnimationFrame(animate);
       };
       frame = requestAnimationFrame(animate);
-    }, { threshold: 0.2 });
+    }, { threshold: [0, 0.2] });
     const stopAnimation = () => {
-      if (!motionPreference.matches) return;
-      observer.disconnect();
       cancelAnimationFrame(frame);
+      started = false;
       setProgress(1);
     };
     observer.observe(section);
