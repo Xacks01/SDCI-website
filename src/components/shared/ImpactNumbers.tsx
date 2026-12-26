@@ -13,6 +13,7 @@ const numberFormat = new Intl.NumberFormat("en-US");
 
 export function ImpactNumbers() {
   const sectionRef = useRef<HTMLElement>(null);
+  const figuresRef = useRef<HTMLDListElement>(null);
   const [progress, setProgress] = useState(1);
 
   useEffect(() => {
@@ -55,9 +56,9 @@ export function ImpactNumbers() {
   }, []);
 
   useEffect(() => {
-    const section = sectionRef.current;
+    const figures = figuresRef.current;
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!section || !("IntersectionObserver" in window)) return;
+    if (!figures || !("IntersectionObserver" in window)) return;
 
     let frame = 0;
     let started = false;
@@ -67,7 +68,7 @@ export function ImpactNumbers() {
         setProgress(1);
         return;
       }
-      if (!entry.isIntersecting) {
+      if (!entry.isIntersecting || entry.intersectionRatio <= 0.1) {
         cancelAnimationFrame(frame);
         started = false;
         setProgress(0);
@@ -83,13 +84,13 @@ export function ImpactNumbers() {
         if (elapsed < 1) frame = requestAnimationFrame(animate);
       };
       frame = requestAnimationFrame(animate);
-    }, { threshold: [0, 0.2] });
+    }, { threshold: [0, 0.1, 0.2] });
     const stopAnimation = () => {
       cancelAnimationFrame(frame);
       started = false;
       setProgress(1);
     };
-    observer.observe(section);
+    observer.observe(figures);
     motionPreference.addEventListener("change", stopAnimation);
     return () => {
       observer.disconnect();
@@ -106,7 +107,7 @@ export function ImpactNumbers() {
           <h2 id="impact-title" className="site-heading">More voices.<br />Bigger conversations.<br /><span>Lasting possibilities.</span></h2>
           <p className={styles.description}>From school communities to public policy, we bring people and ideas together to shape what comes next.</p>
         </div>
-        <dl className={styles.figures}>
+        <dl ref={figuresRef} className={styles.figures}>
           {impactFigures.map((figure, index) => (
             <div key={figure.label} className={styles.card}>
               <span className={styles.index} aria-hidden="true">0{index + 1}</span>
