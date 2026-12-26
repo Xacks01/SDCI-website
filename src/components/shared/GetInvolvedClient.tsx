@@ -76,7 +76,7 @@ export const GetInvolvedClient: React.FC<GetInvolvedClientProps> = ({ tiers }) =
         <section id="membership" className="space-y-12">
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
             <div className="space-y-3">
-              <h2 className="text-3xl font-bold font-serif text-petrol-950 dark:text-white">Select Membership Tier</h2>
+              <h2 className="site-heading text-petrol-950 dark:text-white">Select Membership Tier</h2>
               <p className="text-neutral-700 dark:text-neutral-400 text-sm md:text-base max-w-xl">
                 Membership keeps our research independent and gives you a front-row seat to the conversation. Select the tier that fits you.
               </p>
@@ -160,7 +160,7 @@ export const GetInvolvedClient: React.FC<GetInvolvedClientProps> = ({ tiers }) =
         {/* 3. Partner with Us Section */}
         <section id="partner" className="grid grid-cols-1 lg:grid-cols-2 gap-12 border-t border-neutral-200 dark:border-petrol-800 pt-16">
           <div className="space-y-6">
-            <h2 className="text-3xl font-bold font-serif text-petrol-950 dark:text-white">Partner with us</h2>
+            <h2 className="site-heading text-petrol-950 dark:text-white">Partner with us</h2>
             <p className="text-neutral-800 dark:text-neutral-400 text-sm md:text-base leading-relaxed">
               We work with foundations, government bodies, businesses, and international organisations on research, events, and programmes. If you have a question worth answering or a convening worth hosting, let&apos;s talk.
             </p>
@@ -190,7 +190,7 @@ export const GetInvolvedClient: React.FC<GetInvolvedClientProps> = ({ tiers }) =
 
         {/* 4. Donations Section */}
         <section id="donate" className="max-w-2xl mx-auto space-y-6 border-t border-neutral-200 dark:border-petrol-800 pt-16 text-center">
-          <h2 className="text-3xl font-bold font-serif text-petrol-950 dark:text-white">Donate to SDCI</h2>
+          <h2 className="site-heading text-petrol-950 dark:text-white">Donate to SDCI</h2>
           <p className="text-neutral-700 dark:text-neutral-400 text-sm md:text-base max-w-md mx-auto leading-relaxed">
             Independent research needs independent funding. A donation &mdash; large or small &mdash; helps keep our work free to read and free from any single backer&apos;s agenda.
           </p>

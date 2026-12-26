@@ -41,7 +41,7 @@ export default async function CareersPage() {
             <span className="text-green-700 dark:text-green-400 text-xs font-extrabold uppercase tracking-widest font-sans">
               WHY SDCI?
             </span>
-            <h2 className="text-3xl font-bold font-serif text-petrol-950 dark:text-white">
+            <h2 className="site-heading text-petrol-950 dark:text-white">
               Work that matters, craft that shines.
             </h2>
             <p className="text-neutral-600 dark:text-neutral-350 text-sm leading-relaxed">
@@ -96,7 +96,7 @@ export default async function CareersPage() {
           <span className="text-green-700 dark:text-green-400 text-xs font-extrabold uppercase tracking-widest font-sans">
             CURRENT OPENINGS
           </span>
-          <h2 className="text-3xl font-bold font-serif text-petrol-950 dark:text-white">Open Positions</h2>
+          <h2 className="site-heading text-petrol-950 dark:text-white">Open Positions</h2>
         </div>
 
         {roles.length > 0 ? (
@@ -157,7 +157,7 @@ export default async function CareersPage() {
           <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-neutral-300 dark:border-petrol-800 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 bg-transparent w-fit mx-auto font-sans">
             EARLY CAREER
           </span>
-          <h2 className="text-3xl font-bold font-serif text-petrol-950 dark:text-white">Paid Internships</h2>
+          <h2 className="site-heading text-petrol-950 dark:text-white">Paid Internships</h2>
           <p className="text-neutral-600 dark:text-neutral-350 text-sm leading-relaxed max-w-xl mx-auto font-sans">
             We offer 6-month, structured paid internships for early-career professionals across research, design, communications, and multimedia production. You will be paired with a mentor and work directly on active public campaigns.
           </p>
@@ -173,7 +173,7 @@ export default async function CareersPage() {
           <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-neutral-300 dark:border-petrol-800 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 bg-transparent w-fit mx-auto">
             TALENT POOL
           </span>
-          <h2 className="text-3xl font-bold font-serif text-petrol-950 dark:text-white">Submit your CV</h2>
+          <h2 className="site-heading text-petrol-950 dark:text-white">Submit your CV</h2>
           <p className="text-neutral-600 dark:text-neutral-350 text-sm max-w-md mx-auto leading-relaxed">
             Think you belong at SDCI? Submit your CV and select your track. We monitor this list regularly when expanding our collaborator and core network.
           </p>

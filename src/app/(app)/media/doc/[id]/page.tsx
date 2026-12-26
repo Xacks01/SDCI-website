@@ -40,7 +40,7 @@ export default async function DocDetailPage({ params }: DocDetailPageProps) {
             <Tag variant="petrol">Documentary</Tag>
             <span className="text-xs text-neutral-500 dark:text-neutral-400 font-semibold uppercase">Length: {doc.length || ""}</span>
           </div>
-          <h1 className="text-3xl md:text-5xl font-bold font-serif text-petrol-950 dark:text-white leading-tight">
+          <h1 className="site-heading text-petrol-950 dark:text-white">
             {doc.title}
           </h1>
           <p className="text-xs text-neutral-400 dark:text-neutral-400">Year: {doc.year}</p>

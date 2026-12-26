@@ -10,7 +10,7 @@ export function CoordinationPhotoGallery() {
     <section id="coordination-photos" aria-labelledby="coordination-photos-title" className="scroll-mt-24 space-y-8">
       <div className="space-y-3 max-w-3xl">
         <p className="text-xs font-bold uppercase tracking-widest text-petrol-700 dark:text-green-400">Education coordination · Photo albums</p>
-        <h2 id="coordination-photos-title" className="text-3xl md:text-4xl font-serif font-bold">Quarterly Coordination Meetings</h2>
+        <h2 id="coordination-photos-title" className="site-heading ">Quarterly Coordination Meetings</h2>
         <p className="text-sm md:text-base leading-relaxed text-neutral-700 dark:text-neutral-300">Presentations, discussion and shared working moments from the third and fourth quarter meetings. Choose a quarter to browse its 10-photo album.</p>
       </div>
       <div role="group" aria-label="Choose a coordination meeting quarter" className="grid grid-cols-2 gap-3">

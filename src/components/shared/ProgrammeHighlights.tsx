@@ -9,7 +9,7 @@ export function ProgrammeHighlights({ home = false }: { home?: boolean }) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
           <div className="space-y-3">
             <p className="text-xs font-bold uppercase tracking-widest text-petrol-700 dark:text-green-400">Our core programmes</p>
-            <h2 id={home ? "home-programmes-title" : "programme-highlights-title"} className="text-3xl md:text-4xl font-serif font-bold text-petrol-950 dark:text-white">Programmes & Events</h2>
+            <h2 id={home ? "home-programmes-title" : "programme-highlights-title"} className="site-heading text-petrol-950 dark:text-white">Programmes & Events</h2>
           </div>
           {home && <Link href="/programmes" className="text-sm font-bold underline underline-offset-4 text-petrol-950 dark:text-white">Explore programmes & events &rarr;</Link>}
         </div>

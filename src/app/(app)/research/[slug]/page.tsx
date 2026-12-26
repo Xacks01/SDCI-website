@@ -142,7 +142,7 @@ export default async function PublicationDetailPage({ params }: PublicationDetai
               </span>
             )}
           </div>
-          <h1 className="text-3xl md:text-5xl font-bold font-serif leading-tight">
+          <h1 className="site-heading ">
             {pub.title}
           </h1>
           <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400 pt-2">

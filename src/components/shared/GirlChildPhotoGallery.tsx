@@ -5,7 +5,7 @@ export function GirlChildPhotoGallery() {
     <section id="girl-child-day-photos" aria-labelledby="girl-child-photos-title" className="scroll-mt-24 space-y-8 border-t border-neutral-200 dark:border-petrol-800 pt-10">
       <div className="space-y-3 max-w-3xl">
         <p className="text-xs font-bold uppercase tracking-widest text-petrol-700 dark:text-green-400">Outreach & coaching · Photo highlights</p>
-        <h2 id="girl-child-photos-title" className="text-3xl md:text-4xl font-serif font-bold">International Day of the Girl-Child</h2>
+        <h2 id="girl-child-photos-title" className="site-heading ">International Day of the Girl-Child</h2>
         <p className="text-sm md:text-base leading-relaxed text-neutral-700 dark:text-neutral-300">Ten moments from the school outreach: classroom conversations, student participation and a shared gathering beyond the classroom.</p>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">

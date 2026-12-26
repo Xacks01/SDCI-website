@@ -7,7 +7,7 @@ export function LaunchPhotoGallery({ inMedia = false }: { inMedia?: boolean }) {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
         <div className="space-y-3 max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-widest text-petrol-700 dark:text-green-400">Official Launch & Civic Dialogue · Photo highlights</p>
-          <h2 id="launch-photo-title" className="text-3xl md:text-4xl font-serif font-bold">A beginning built on conversation.</h2>
+          <h2 id="launch-photo-title" className="site-heading ">A beginning built on conversation.</h2>
           <p className="text-sm md:text-base leading-relaxed text-neutral-700 dark:text-neutral-300">Moments from SDCI’s official launch in Bauchi: lectures, civic dialogue and a gathering of people ready to listen, question and explore ideas together.</p>
         </div>
         <Link href={inMedia ? "/programmes/civic-dialogue" : "/media?tab=gallery&filter=pictures&album=civic-dialogue#gallery-album"} className="shrink-0 text-sm font-bold underline underline-offset-4">{inMedia ? "About Civic Dialogue" : "Explore the gallery"} &rarr;</Link>

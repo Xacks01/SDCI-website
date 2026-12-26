@@ -1,5 +1,6 @@
 import { podcastVideos } from "@/lib/podcastVideos";
 import { ProgrammeHighlights } from "@/components/shared/ProgrammeHighlights";
+import { ImpactNumbers } from "@/components/shared/ImpactNumbers";
 import React from "react";
 import Link from "next/link";
 import { getPayload } from "payload";
@@ -228,7 +229,7 @@ We look forward to welcoming you.`,
           <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-neutral-300 dark:border-petrol-800 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 bg-transparent w-fit">
             What We Do
           </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold font-serif text-petrol-950 dark:text-white tracking-tight leading-[1.15]">
+          <h2 className="site-heading text-petrol-950 dark:text-white">
             We work in four ways, because good policy needs more than a report on a shelf.
           </h2>
           <p className="text-neutral-800 dark:text-neutral-350 text-sm md:text-base leading-relaxed max-w-md">
@@ -308,6 +309,8 @@ We look forward to welcoming you.`,
         </div>
       </section>
 
+      <ImpactNumbers />
+
       {/* A Quote from the CEO Section */}
       <section className="bg-petrol-900 dark:bg-petrol-950/60 border-b border-neutral-200/50 dark:border-petrol-850/60 transition-colors duration-300">
         <div className="w-full max-w-none">
@@ -356,7 +359,7 @@ We look forward to welcoming you.`,
             <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-neutral-300 dark:border-petrol-850 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 bg-transparent w-fit">
               Our Alignment
             </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold font-serif text-petrol-950 dark:text-white tracking-tight leading-[1.15]">
+            <h2 className="site-heading text-petrol-950 dark:text-white">
               SDG-Aligned Areas of Focus
             </h2>
             <p className="text-neutral-800 dark:text-neutral-350 text-sm md:text-base leading-relaxed">
@@ -532,7 +535,7 @@ We look forward to welcoming you.`,
               <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-white/20 text-xs font-semibold uppercase tracking-wider text-lime-300 bg-transparent w-fit font-sans">
                 Featured Publication
               </span>
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold font-serif tracking-tight leading-[1.15] text-white uppercase">
+              <h2 className="site-heading text-white uppercase">
                 {featuredPub.title.includes(":") ? (
                   <>
                     <span>{featuredPub.title.split(":")[0]}</span>
@@ -577,7 +580,7 @@ We look forward to welcoming you.`,
         <div className="grid w-full max-w-none md:grid-cols-2 items-stretch">
           <div className="min-w-0 space-y-6 self-center px-6 py-12 md:px-8 md:py-14 lg:pr-16 xl:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-green-800 dark:text-green-400">The SDCI newsletter</p>
-            <h2 id="ground-work-title" className="text-4xl md:text-5xl font-serif font-bold text-petrol-950 dark:text-white">Ground Work</h2>
+            <h2 id="ground-work-title" className="site-heading text-petrol-950 dark:text-white">Ground Work</h2>
             <p className="text-2xl md:text-3xl font-serif leading-snug text-petrol-950 dark:text-white">Evidence worth following.<br />Ideas worth acting on.</p>
             <p className="text-base leading-relaxed text-neutral-700 dark:text-neutral-300">Go beyond the headlines with research updates, policy advocacy news, briefs and advisory notes from SDCI. Get new publication alerts and stay connected to the work shaping better decisions.</p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
@@ -599,7 +602,7 @@ We look forward to welcoming you.`,
           </Link>
           <div className="min-w-0 px-6 py-12 md:px-8 md:py-14 lg:px-14 xl:pr-[max(3.5rem,calc((100vw-80rem)/2+2rem))] flex flex-col justify-center space-y-6">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-petrol-700 dark:text-green-400">Sustainable Conversations</p>
-            <h2 id="podcast-title" className="text-3xl md:text-4xl font-serif font-bold text-petrol-950 dark:text-white">Conversations that bring<br className="hidden sm:block" /> the evidence closer.</h2>
+            <h2 id="podcast-title" className="site-heading text-petrol-950 dark:text-white">Conversations that bring<br className="hidden sm:block" /> the evidence closer.</h2>
             {featuredPodcast ? (
               <div className="border-t border-neutral-200 dark:border-petrol-800 pt-6 space-y-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">Featured video podcast</p>
@@ -631,7 +634,7 @@ We look forward to welcoming you.`,
           </div>
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-6 space-y-7">
-              <h2 id="research-advisory-title" className="text-3xl sm:text-4xl lg:text-[2.75rem] font-serif font-bold leading-[1.15] tracking-tight text-petrol-950 dark:text-white">
+              <h2 id="research-advisory-title" className="site-heading text-petrol-950 dark:text-white">
                 Research, Advisory<br /><span className="text-[#486553] dark:text-[#a7c2ae]">&amp; Commissions</span>
               </h2>
               <p className="text-xl md:text-2xl font-serif leading-snug text-petrol-950 dark:text-white max-w-lg">A clear question.<br />An informed way forward.</p>
@@ -669,7 +672,7 @@ We look forward to welcoming you.`,
             <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-neutral-300 dark:border-petrol-800 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 bg-transparent w-fit mx-auto">
               Featured Video
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold font-serif text-petrol-950 dark:text-white tracking-tight">
+            <h2 className="site-heading text-petrol-950 dark:text-white">
               A Glimpse of SDCI
             </h2>
           </div>
@@ -695,7 +698,7 @@ We look forward to welcoming you.`,
             <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-neutral-300 dark:border-petrol-800 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 bg-transparent w-fit mx-auto">
               FAQ
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold font-serif text-petrol-950 dark:text-white">
+            <h2 className="site-heading text-petrol-950 dark:text-white">
               Frequently asked questions
             </h2>
             <p className="text-neutral-700 dark:text-neutral-350 text-sm md:text-base max-w-md mx-auto">
@@ -722,7 +725,7 @@ We look forward to welcoming you.`,
             <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-neutral-300 dark:border-petrol-800 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 bg-transparent w-fit">
               Community
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold font-serif text-petrol-950 dark:text-white">
+            <h2 className="site-heading text-petrol-950 dark:text-white">
               Get involved
             </h2>
           </div>

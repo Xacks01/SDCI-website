@@ -13,7 +13,7 @@ export function ThinkspacePhotoGallery({ inMedia = false }: { inMedia?: boolean 
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
         <div className="space-y-3 max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-widest text-petrol-700 dark:text-green-400">Thinkspace · Three sessions in pictures</p>
-          <h2 id="thinkspace-photos-title" className="text-3xl md:text-4xl font-serif font-bold">Read. Reflect. Connect.</h2>
+          <h2 id="thinkspace-photos-title" className="site-heading ">Read. Reflect. Connect.</h2>
           <p className="text-sm md:text-base leading-relaxed text-neutral-700 dark:text-neutral-300">Three gatherings of the SDCI reading community, each with its own conversations and shared moments. Choose a session to explore its photo album.</p>
         </div>
         <Link href={inMedia ? "/programmes/thinkspace" : `/media?tab=gallery&filter=pictures&album=thinkspace-${session.id}#gallery-album`} className="shrink-0 text-sm font-bold underline underline-offset-4">{inMedia ? "About Thinkspace" : "Explore the gallery"} &rarr;</Link>

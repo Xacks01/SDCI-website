@@ -113,7 +113,7 @@ export const HeroSlider: React.FC = () => {
               <p className="text-lime-300 font-semibold text-base sm:text-lg tracking-wide">
                 {slide.eyebrow}
               </p>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold leading-[1.1] text-white tracking-tight">
+              <h1 className="site-heading text-white">
                 {slide.headline}
               </h1>
               <p className="text-base sm:text-lg text-neutral-200 max-w-2xl leading-relaxed">

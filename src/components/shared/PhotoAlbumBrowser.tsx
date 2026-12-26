@@ -12,7 +12,7 @@ export function PhotoAlbumBrowser({ selectedId }: { selectedId?: string }) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
           <div className="space-y-3 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-petrol-700 dark:text-green-400">{album.group} · {album.photos.length} photos</p>
-            <h2 id="gallery-album-title" className="text-3xl md:text-4xl font-serif font-bold">{album.title}</h2>
+            <h2 id="gallery-album-title" className="site-heading ">{album.title}</h2>
             <p className="text-sm md:text-base leading-relaxed text-neutral-700 dark:text-neutral-300">{album.description}</p>
           </div>
           {album.programme && <Link href={album.programme} className="shrink-0 text-sm font-bold underline underline-offset-4">About the programme &rarr;</Link>}
@@ -33,7 +33,7 @@ export function PhotoAlbumBrowser({ selectedId }: { selectedId?: string }) {
   }
   return (
     <section id="photo-albums" aria-labelledby="photo-albums-title" className="scroll-mt-24 space-y-10">
-      <div className="space-y-3"><h2 id="photo-albums-title" className="text-3xl md:text-4xl font-serif font-bold">Photo albums</h2><p className="text-sm md:text-base text-neutral-600 dark:text-neutral-300">Choose an album to explore its photos.</p></div>
+      <div className="space-y-3"><h2 id="photo-albums-title" className="site-heading ">Photo albums</h2><p className="text-sm md:text-base text-neutral-600 dark:text-neutral-300">Choose an album to explore its photos.</p></div>
       {selectedId && <p role="status" className="text-sm">That album could not be found. Choose one below.</p>}
       {[...new Set(photoAlbums.map((item) => item.group))].map((group) => (
         <section key={group} aria-label={group} className="space-y-5">

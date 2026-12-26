@@ -36,7 +36,7 @@ export const StayInConversation: React.FC = () => {
     <section className="bg-green-700 dark:bg-petrol-900 text-white py-16 px-6 font-sans border-t border-green-700 dark:border-petrol-800 transition-colors duration-300">
       <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
         <div className="flex-1 space-y-3 text-center md:text-left">
-          <h2 className="text-3xl md:text-4xl font-bold font-serif tracking-tight">
+          <h2 className="site-heading ">
             Stay in the <span className="text-lime-300">conversation.</span>
           </h2>
           <p className="text-petrol-950 dark:text-neutral-300 font-medium max-w-xl leading-relaxed text-sm md:text-base">

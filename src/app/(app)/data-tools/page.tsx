@@ -9,7 +9,7 @@ export default function DataToolsPage() {
         <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-neutral-300 dark:border-petrol-800 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 bg-transparent w-fit mx-auto">
           Repository Extension
         </span>
-        <h1 className="text-4xl md:text-5xl font-bold font-serif leading-tight text-petrol-950 dark:text-white">
+        <h1 className="site-heading text-petrol-950 dark:text-white">
           Data & Tools
         </h1>
         <div className="w-12 h-1 bg-green-800 dark:bg-green-600 mx-auto" />

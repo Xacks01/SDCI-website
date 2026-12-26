@@ -20,7 +20,7 @@ export default async function NewsStoryPage({ params }: Props) {
       <div className="max-w-4xl mx-auto px-6 py-14 space-y-7">
         <Link href="/news" className="text-sm underline underline-offset-4">&larr; News</Link>
         <p className="text-xs uppercase tracking-widest font-bold text-petrol-700 dark:text-green-400">{story.category}</p>
-        <h1 className="text-4xl md:text-5xl font-serif font-bold leading-tight">{story.title}</h1>
+        <h1 className="site-heading ">{story.title}</h1>
         <NewsMetadata story={story} full />
         <p className="text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">{story.summary}</p>
         <img src={story.image} alt={story.title} width={1280} height={720} className="w-full h-auto" />

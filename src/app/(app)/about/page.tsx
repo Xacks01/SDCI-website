@@ -371,7 +371,7 @@ export default async function AboutPage({ searchParams }: AboutPageProps) {
             <span className="text-green-700 text-xs font-extrabold uppercase tracking-widest font-sans">
               ABOUT US
             </span>
-            <h2 className="text-3xl md:text-5xl font-bold font-serif leading-tight text-petrol-950 dark:text-white">
+            <h2 className="site-heading text-petrol-950 dark:text-white">
               We Always Shape the Best Decisions with Evidence
             </h2>
             <div className="space-y-4 text-neutral-600 dark:text-neutral-350 text-sm md:text-base leading-relaxed">
@@ -430,7 +430,7 @@ export default async function AboutPage({ searchParams }: AboutPageProps) {
             <span className="text-green-700 text-xs font-extrabold uppercase tracking-widest font-sans">
               TEAM PROFILES
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold font-serif text-petrol-950 dark:text-white">Our Leadership Bench</h2>
+            <h2 className="site-heading text-petrol-950 dark:text-white">Our Leadership Bench</h2>
             <p className="text-neutral-600 dark:text-neutral-350 text-sm md:text-base leading-relaxed">
               SDCI is led by a Board of Directors, a Chief Executive Officer, and specialized departments. We publish the profile of each leader to guarantee absolute transparency.
             </p>
@@ -879,7 +879,7 @@ export default async function AboutPage({ searchParams }: AboutPageProps) {
         <span className="text-green-700 text-xs font-extrabold uppercase tracking-widest font-sans">
           GOVERNANCE
         </span>
-        <h2 className="text-3xl font-bold font-serif text-center text-petrol-950 dark:text-white mt-3">Independence & Funding</h2>
+        <h2 className="site-heading text-center text-petrol-950 dark:text-white mt-3">Independence & Funding</h2>
         <div className="space-y-4 text-neutral-600 dark:text-neutral-350 text-sm md:text-base leading-relaxed w-full">
           <p>
             SDCI&apos;s independence is structural, not just a promise. We are funded through a deliberate mix of sources so that no single one can set our agenda:
@@ -903,7 +903,7 @@ export default async function AboutPage({ searchParams }: AboutPageProps) {
         <span className="text-green-700 text-xs font-extrabold uppercase tracking-widest font-sans">
           STRATEGY
         </span>
-        <h2 className="text-3xl font-bold font-serif text-center text-petrol-950 dark:text-white mt-3">Our Five-Year Strategic Plan</h2>
+        <h2 className="site-heading text-center text-petrol-950 dark:text-white mt-3">Our Five-Year Strategic Plan</h2>
         <p className="text-neutral-600 dark:text-neutral-350 text-sm md:text-base leading-relaxed text-center max-w-2xl">
           SDCI’s roadmap for the years 2026 to 2031 outlines our strategic priorities, research expansion goals, and institutional development plans to advance evidence-based governance and sustainable growth across Nigeria.
         </p>

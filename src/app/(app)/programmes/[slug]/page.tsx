@@ -29,7 +29,7 @@ export default async function ProgrammePage({ params }: Props) {
         <div className="space-y-6">
           <Link href="/programmes" className="text-sm underline underline-offset-4 text-neutral-600 dark:text-neutral-400">&larr; Programmes & Events</Link>
           <p className="text-xs font-bold uppercase tracking-widest text-petrol-700 dark:text-green-400">{programme.cadence}</p>
-          <h1 className="text-4xl md:text-6xl font-serif font-bold">{programme.title}</h1>
+          <h1 className="site-heading ">{programme.title}</h1>
           <p className="text-xl font-serif">{programme.subtitle}</p>
           <p className="text-base leading-relaxed text-neutral-700 dark:text-neutral-300">{programme.intro}</p>
           <Link href={`/contact?programme=${programme.id}`} className="inline-block bg-petrol-950 dark:bg-white text-white dark:text-petrol-950 font-bold text-sm px-6 py-3">{programme.cta} &rarr;</Link>
@@ -37,7 +37,7 @@ export default async function ProgrammePage({ params }: Props) {
         <img src={`/assets/programmes/${programme.image}`} alt={programme.title} width={1280} height={720} className="block w-full h-auto aspect-video object-contain" />
       </header>
       <section className="max-w-3xl mx-auto px-6 pb-16 md:pb-24 space-y-6">
-        <h2 className="text-2xl md:text-3xl font-serif font-bold">About the programme</h2>
+        <h2 className="site-heading ">About the programme</h2>
         {programme.paragraphs.map((paragraph) => <p key={paragraph} className="text-base leading-relaxed text-neutral-700 dark:text-neutral-300">{paragraph}</p>)}
         <div className="border-t border-neutral-200 dark:border-petrol-800 pt-6 flex flex-wrap gap-6 text-sm font-bold">
           {programme.id === "civic-dialogue" && <Link href="/events" className="underline underline-offset-4">View the inaugural launch event &rarr;</Link>}

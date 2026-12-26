@@ -14,7 +14,7 @@ export default function PrivacyPage() {
           <span className="inline-flex items-center px-4 py-1.5 rounded-none border border-neutral-300 dark:border-petrol-850 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 bg-transparent w-fit">
             Legal
           </span>
-          <h1 className="text-4xl md:text-5xl font-extrabold font-serif text-petrol-950 dark:text-white tracking-tight">
+          <h1 className="site-heading text-petrol-950 dark:text-white">
             Privacy Policy
           </h1>
           <p className="text-neutral-500 dark:text-neutral-400 text-sm">

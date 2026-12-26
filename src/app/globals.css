@@ -43,6 +43,10 @@
 }
 
 :root {
+  --heading-size: clamp(2rem, 3.5vw, 3.1rem);
+  --heading-weight: 500;
+  --heading-tracking: -0.045em;
+  --heading-leading: 1.08;
   --background: #f5f8f6;
   --foreground: #02273d;
 }
@@ -113,3 +117,12 @@ body {
 
 
 
+
+/* Shared display typography, also used by the impact section. */
+.site-heading {
+  font-family: var(--font-sans);
+  font-size: var(--heading-size);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height: var(--heading-leading);
+}
