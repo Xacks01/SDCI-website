@@ -357,14 +357,17 @@ export default async function AboutPage({ searchParams }: AboutPageProps) {
       {/* 2. Identity Section (Side-by-Side) */}
       <section className="bg-white dark:bg-transparent py-24 px-6 border-b border-neutral-200 dark:border-petrol-900/60 transition-colors duration-300">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Left: Workspace Image */}
-          <div className="relative w-full aspect-square md:aspect-[4/3] lg:aspect-square overflow-hidden rounded-none shadow-xl border border-neutral-200 group">
-            <img 
-              src="/assets/about-workspace.jpeg" 
-              alt="SDCI Research Workspace" 
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          {/* Left: SDCI community at the launch */}
+          <figure className="w-full space-y-3">
+            <img
+              src="/assets/gallery/civic-dialogue/a-shared-milestone.webp"
+              alt="Participants gathered on stage at SDCI’s Official Launch & Civic Dialogue in Bauchi."
+              width={1600}
+              height={1067}
+              className="block w-full h-auto rounded-none"
             />
-          </div>
+            <figcaption className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">Our community at the Official Launch &amp; Civic Dialogue, Bauchi.</figcaption>
+          </figure>
 
           {/* Right: Copy & CTA */}
           <div className="space-y-6">
