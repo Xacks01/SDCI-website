@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { featuredNews, formatNewsDate } from "@/lib/news";
 import { Button } from "@/components/ui/Button";
 
 interface Slide {
@@ -16,14 +17,24 @@ interface Slide {
 }
 
 const slides: Slide[] = [
+  ...(featuredNews ? [{
+    eyebrow: `Featured news · ${formatNewsDate(featuredNews.eventDate)}`,
+    headline: featuredNews.title,
+    body: featuredNews.summary,
+    primaryCtaText: "Read the story →",
+    primaryCtaUrl: `/news/${featuredNews.slug}`,
+    secondaryCtaText: "All news",
+    secondaryCtaUrl: "/news",
+    bgImage: "/assets/gallery/civic-dialogue/marking-the-launch.webp",
+  }] : []),
   {
     eyebrow: "Independent policy think tank · Bauchi, Nigeria",
     headline: "Evidence, in conversation.",
     body: "We turn rigorous, independent research into open dialogue that shapes better decisions on sustainable development.",
     primaryCtaText: "Explore our research →",
     primaryCtaUrl: "/research",
-    secondaryCtaText: "Listen to the podcast",
-    secondaryCtaUrl: "/media?tab=podcast",
+    secondaryCtaText: "Watch the podcast",
+    secondaryCtaUrl: "/sustainable-conversations?tab=podcast",
     bgImage: "/assets/hero-bg-sdci-1.jpeg",
   },
   {

@@ -2,6 +2,7 @@
 
 import { getSafePayload } from "@/lib/payload";
 import { z } from "zod";
+import { podcastVideos } from "@/lib/podcastVideos";
 
 // Schema validations
 const newsletterSchema = z.object({
@@ -234,23 +235,13 @@ export async function searchAction(query: string) {
     const payload = await getSafePayload();
     if (!payload) return { success: true, results: [] };
     
-    const [pubs, podcasts, evs] = await Promise.all([
+    const [pubs, evs] = await Promise.all([
       payload.find({
         collection: "publications",
         where: {
           or: [
             { title: { like: query } },
             { excerpt: { like: query } },
-          ],
-        },
-        limit: 5,
-      }),
-      payload.find({
-        collection: "podcast-episodes",
-        where: {
-          or: [
-            { title: { like: query } },
-            { summary: { like: query } },
           ],
         },
         limit: 5,
@@ -275,12 +266,12 @@ export async function searchAction(query: string) {
         excerpt: d.excerpt,
         url: `/research/${d.slug}`,
       })),
-      ...podcasts.docs.map((d: any) => ({
-        id: d.id,
+      ...podcastVideos.filter((video) => video.title.toLowerCase().includes(query.toLowerCase())).map((video) => ({
+        id: video.id,
         type: "podcast",
-        title: d.title,
-        excerpt: d.summary,
-        url: `/media?episode=${d.id}`,
+        title: video.title,
+        excerpt: "Sustainable Conversations · Video podcast",
+        url: "/sustainable-conversations?tab=podcast",
       })),
       ...evs.docs.map((d: any) => ({
         id: d.id,

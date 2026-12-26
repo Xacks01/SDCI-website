@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { NewsMediaNavigation } from "./NewsMediaNavigation";
 import { SearchModal } from "./SearchModal";
 import { useTheme } from "@/components/shared/ThemeProvider";
 
@@ -17,7 +18,7 @@ export const Header: React.FC = () => {
     { label: "Home", url: "/" },
     { label: "About Us", url: "/about" },
     { label: "Research & Insights", url: "/research" },
-    { label: "Media", url: "/media" },
+    { label: "News & Media", url: "/media" },
     { label: "Programmes & Events", url: "/programmes" },
     { label: "Careers", url: "/careers" },
   ];
@@ -36,8 +37,9 @@ export const Header: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center space-x-6 h-full">
+          <nav className="hidden xl:flex items-center space-x-4 h-full">
             {navLinks.map((link) => {
+              if (link.url === "/media") return <NewsMediaNavigation key="news-media" />;
               const isActive = pathname === link.url;
               return (
                 <Link
@@ -198,6 +200,7 @@ export const Header: React.FC = () => {
           <div className="xl:hidden border-t border-neutral-100 dark:border-petrol-900 bg-white dark:bg-black px-6 py-6 space-y-6 transition-colors duration-300">
             <nav className="flex flex-col space-y-4">
               {navLinks.map((link) => {
+                if (link.url === "/media") return <NewsMediaNavigation key="news-media-mobile" mobile onNavigate={() => setIsMobileMenuOpen(false)} />;
                 const isActive = pathname === link.url;
                 return (
                   <Link

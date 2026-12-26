@@ -10,6 +10,7 @@ const bricolageGrotesque = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.sdcinitiative.com"),
   title: "SDCI - Sustainable Development Conversations Initiative",
   description: "Evidence, in conversation. An independent think tank shaping better decisions on sustainable development in Nigeria and across Africa.",
   icons: {

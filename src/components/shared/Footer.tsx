@@ -55,11 +55,14 @@ export const Footer: React.FC = () => {
       ],
     },
     {
-      title: "Media",
+      title: "News & Media",
       links: [
-        { label: "The Next Question", url: "/media?tab=podcast" },
-        { label: "Documentaries", url: "/media?tab=docs" },
-        { label: "Recorded Conversations", url: "/media?tab=conversations" },
+        { label: "News", url: "/news" },
+        { label: "Pictures", url: "/media?tab=gallery&filter=pictures" },
+        { label: "Videos", url: "/media?tab=gallery&filter=videos" },
+        { label: "Sustainable Conversations", url: "/sustainable-conversations" },
+        { label: "Podcast", url: "/sustainable-conversations?tab=podcast" },
+        { label: "Webinars", url: "/sustainable-conversations?tab=webinars" },
       ],
     },
     {

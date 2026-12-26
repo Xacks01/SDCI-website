@@ -1,3 +1,4 @@
+import { newsStories } from "@/lib/news";
 import { MetadataRoute } from "next";
 import { getSafePayload } from "@/lib/payload";
 
@@ -10,6 +11,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/about",
     "/contact",
     "/media",
+    "/news",
+    ...newsStories.map((story) => `/news/${story.slug}`),
+    "/sustainable-conversations",
     "/ground-work",
     "/programmes",
     "/programmes/civic-dialogue",
@@ -44,20 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }));
 
-    // Fetch podcast episodes
-    const podcasts = await payload.find({
-      collection: "podcast-episodes",
-      limit: 100,
-    });
-
-    const podcastRoutes = podcasts.docs.map((pod: any) => ({
-      url: `${baseUrl}/media/podcast/${pod.id}`,
-      lastModified: new Date(pod.updatedAt || pod.publishDate || new Date()),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    }));
-
-    return [...routes, ...pubRoutes, ...podcastRoutes];
+    return [...routes, ...pubRoutes];
   } catch (error) {
     console.error("Error generating dynamic sitemap:", error);
     return routes;

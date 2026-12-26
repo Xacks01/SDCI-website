@@ -1,3 +1,4 @@
+import { podcastVideos } from "@/lib/podcastVideos";
 import { ProgrammeHighlights } from "@/components/shared/ProgrammeHighlights";
 import React from "react";
 import Link from "next/link";
@@ -36,7 +37,7 @@ export default async function HomePage() {
   const payload = await getSafePayload();
 
   // Fetch data from CMS collections & globals in parallel
-  const [publicationsResult, policyBriefsResult, eventsResult, podcastResult, faqsResult, teamResult] = payload
+  const [publicationsResult, policyBriefsResult, eventsResult, faqsResult, teamResult] = payload
     ? await Promise.all([
         payload.find({
           collection: "publications",
@@ -58,11 +59,6 @@ export default async function HomePage() {
           },
         }).catch(() => ({ docs: [] })),
         payload.find({
-          collection: "podcast-episodes",
-          sort: "-publishDate",
-          limit: 1,
-        }).catch(() => ({ docs: [] })),
-        payload.find({
           collection: "faqs",
           sort: "order",
           limit: 100,
@@ -72,7 +68,7 @@ export default async function HomePage() {
           limit: 100,
         }).catch(() => ({ docs: [] })),
       ])
-    : [{ docs: [] }, { docs: [] }, { docs: [] }, { docs: [] }, { docs: [] }, { docs: [] }];
+    : [{ docs: [] }, { docs: [] }, { docs: [] }, { docs: [] }, { docs: [] }];
 
   const mockFeaturedPub = {
     id: "pub-multipolar-crossroads",
@@ -89,21 +85,7 @@ export default async function HomePage() {
   const validPubDocs = publicationsResult.docs.filter((p: any) => p && !p.slug?.includes("rentier") && !p.title?.toLowerCase().includes("rentier"));
   const featuredPub = validPubDocs[0] || mockFeaturedPub;
   const cmsPolicyBriefs = policyBriefsResult.docs;
-  const mockFeaturedPodcast = {
-    id: "ep-1",
-    number: "01",
-    title: "Why Mothers & Babies Are Dying in Bauchi",
-    summary: "A deep dive into Child Health and Mortality Prevention Surveillance (CHAMPS) data in Bauchi State, highlighting system-level interventions, data infrastructure, and community engagement strategies to reduce maternal and infant mortality.",
-    duration: "45 min",
-    guests: [
-      { name: "Awwal Dahiru", role: "IT Lead, CHAMPS Bauchi" },
-      { name: "Ibrahim Murtala Muhammad", role: "Stakeholder Engagement & Programs Lead" }
-    ],
-    audioEmbed: "/assets/Why_mothers_and_babies_are_dying.m4a",
-    cover: { url: "/assets/hero-bg-sdci-4.jpeg" }
-  };
-
-  const featuredPodcast = podcastResult.docs[0] || mockFeaturedPodcast;
+  const featuredPodcast = podcastVideos[0];
 
   const mockPolicyBriefs: any[] = [];
 
@@ -204,22 +186,6 @@ We look forward to welcoming you.`,
   );
   const ceoName = ceoMember ? ceoMember.name : "Sulaiman Ahmad Fanty";
   const ceoRole = ceoMember ? ceoMember.role : "Chief Executive Officer";
-
-  const guestsList =
-    featuredPodcast && featuredPodcast.guests && Array.isArray(featuredPodcast.guests)
-      ? featuredPodcast.guests
-          .map((g) => {
-            if (typeof g === "object" && g !== null && "name" in g) {
-              const roleStr = (g as any).role ? `, ${(g as any).role}` : "";
-              return `${(g as any).name}${roleStr}`;
-            }
-            return "";
-          })
-          .filter(Boolean)
-          .join("; ")
-      : "";
-
-
 
   // Find the primary launch event
   const cmsLaunchEvent = eventsResult.docs.find((doc: any) => 
@@ -628,24 +594,22 @@ We look forward to welcoming you.`,
       {/* 4. Podcast Highlight */}
       <section id="podcast" aria-labelledby="podcast-title" className="bg-white dark:bg-petrol-950 border-y border-neutral-200 dark:border-petrol-800">
         <div className="grid lg:grid-cols-2 items-stretch">
-          <Link href="/media?tab=podcast" aria-label="Explore the SDCI podcast" className="flex items-center bg-[#032638] focus-visible:outline-2 focus-visible:outline-green-700 focus-visible:outline-offset-[-4px]">
+          <Link href="/sustainable-conversations?tab=podcast" aria-label="Explore the SDCI podcast" className="flex items-center bg-[#032638] focus-visible:outline-2 focus-visible:outline-green-700 focus-visible:outline-offset-[-4px]">
             <img src="/assets/programmes/podcast.png" alt="SDCI podcast" width={1280} height={720} className="block w-full h-auto aspect-video object-contain" loading="lazy" />
           </Link>
           <div className="min-w-0 px-6 py-12 md:px-8 md:py-14 lg:px-14 xl:pr-[max(3.5rem,calc((100vw-80rem)/2+2rem))] flex flex-col justify-center space-y-6">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-petrol-700 dark:text-green-400">The SDCI podcast</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-petrol-700 dark:text-green-400">Sustainable Conversations</p>
             <h2 id="podcast-title" className="text-3xl md:text-4xl font-serif font-bold text-petrol-950 dark:text-white">Conversations that bring<br className="hidden sm:block" /> the evidence closer.</h2>
             {featuredPodcast ? (
               <div className="border-t border-neutral-200 dark:border-petrol-800 pt-6 space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">Featured episode{featuredPodcast.number ? ` · ${featuredPodcast.number}` : ""}{featuredPodcast.duration ? ` · ${featuredPodcast.duration}` : ""}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">Featured video podcast</p>
                 <h3 className="text-xl md:text-2xl font-serif font-bold text-petrol-950 dark:text-white">{featuredPodcast.title}</h3>
-                {guestsList && <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">With {guestsList}</p>}
-                {featuredPodcast.summary && <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{featuredPodcast.summary}</p>}
                 <div className="flex flex-wrap items-center gap-5 pt-2">
-                  <Link href={`/media/podcast/${featuredPodcast.id}`} className="inline-flex items-center gap-3 bg-petrol-950 text-white dark:bg-white dark:text-petrol-950 px-6 py-3 text-sm font-bold hover:opacity-90">
+                  <a href={featuredPodcast.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-petrol-950 text-white dark:bg-white dark:text-petrol-950 px-6 py-3 text-sm font-bold hover:opacity-90">
                     <svg aria-hidden="true" className="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-                    Listen to this episode
-                  </Link>
-                  <Link href="/media?tab=podcast" className="text-sm font-bold underline underline-offset-4 text-petrol-950 dark:text-white">Explore the podcast &rarr;</Link>
+                    Watch this episode
+                  </a>
+                  <Link href="/sustainable-conversations?tab=podcast" className="text-sm font-bold underline underline-offset-4 text-petrol-950 dark:text-white">Explore Sustainable Conversations &rarr;</Link>
                 </div>
               </div>
             ) : (

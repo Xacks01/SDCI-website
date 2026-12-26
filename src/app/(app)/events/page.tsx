@@ -1,3 +1,4 @@
+import { LaunchPhotoGallery } from "@/components/shared/LaunchPhotoGallery";
 import { PageHeader } from "@/components/shared/PageHeader";
 import React from "react";
 import Link from "next/link";
@@ -321,6 +322,7 @@ The inaugural event featured distinguished keynotes, panel discussions, and the 
           </div>
         </section>
       )}
+      <div className="max-w-7xl mx-auto px-6 md:px-8 py-16"><LaunchPhotoGallery /></div>
     </div>
   );
 }

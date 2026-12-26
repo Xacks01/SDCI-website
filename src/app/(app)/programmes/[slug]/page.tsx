@@ -1,3 +1,6 @@
+import { ThinkspacePhotoGallery } from "@/components/shared/ThinkspacePhotoGallery";
+import { LaunchPhotoGallery } from "@/components/shared/LaunchPhotoGallery";
+import { DebatePhotoGallery } from "@/components/shared/DebatePhotoGallery";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -38,9 +41,24 @@ export default async function ProgrammePage({ params }: Props) {
         {programme.paragraphs.map((paragraph) => <p key={paragraph} className="text-base leading-relaxed text-neutral-700 dark:text-neutral-300">{paragraph}</p>)}
         <div className="border-t border-neutral-200 dark:border-petrol-800 pt-6 flex flex-wrap gap-6 text-sm font-bold">
           {programme.id === "civic-dialogue" && <Link href="/events" className="underline underline-offset-4">View the inaugural launch event &rarr;</Link>}
-          <Link href="/media?tab=gallery" className="underline underline-offset-4">Explore the Media gallery &rarr;</Link>
+          <Link href={programme.id === "ideas-to-impact" ? "/media?tab=gallery&filter=pictures&album=ideas-to-impact#gallery-album" : programme.id === "civic-dialogue" ? "/media?tab=gallery&filter=pictures&album=civic-dialogue#gallery-album" : programme.id === "thinkspace" ? "/media?tab=gallery&filter=pictures#photo-albums" : "/media?tab=gallery"} className="underline underline-offset-4">Explore the Media gallery &rarr;</Link>
         </div>
       </section>
+      {programme.id === "ideas-to-impact" && (
+        <div className="border-t border-neutral-200 dark:border-petrol-800 bg-neutral-50 dark:bg-petrol-900/20">
+          <div className="max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-20"><DebatePhotoGallery /></div>
+        </div>
+      )}
+      {programme.id === "civic-dialogue" && (
+        <div className="border-t border-neutral-200 dark:border-petrol-800 bg-neutral-50 dark:bg-petrol-900/20">
+          <div className="max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-20"><LaunchPhotoGallery /></div>
+        </div>
+      )}
+      {programme.id === "thinkspace" && (
+        <div className="border-t border-neutral-200 dark:border-petrol-800 bg-neutral-50 dark:bg-petrol-900/20">
+          <div className="max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-20"><ThinkspacePhotoGallery /></div>
+        </div>
+      )}
     </article>
   );
 }
